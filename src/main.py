@@ -49,7 +49,6 @@ days_storage = int(os.environ.get("modal.state.clear", 30))
 sleep_days = int(os.environ.get("modal.state.sleep", 2))
 batch_size = int(os.environ.get("modal.state.batchSize", 20000))
 sleep_time = sleep_days * 86400
-del_date = datetime.now() - timedelta(days=days_storage)
 
 
 def main():
@@ -58,6 +57,8 @@ def main():
         total_files_cnt = 0
         teams_infos = None
         total_log_counter = 0
+        # The app keeps running between cycles, so the cutoff must move with each pass.
+        del_date = datetime.now() - timedelta(days=days_storage)
         
         f.remove_internal_tasks(api)
 
